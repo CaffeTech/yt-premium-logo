@@ -1,60 +1,33 @@
 # YouTube Premium Logo
 
-![Manifest V3](https://img.shields.io/badge/Manifest-v3-2ea44f)
-![CSS Only](https://img.shields.io/badge/Style-CSS-0969da)
-![License](https://img.shields.io/badge/License-MIT-8250df)
+A lightweight browser extension for Chrome, Edge and Brave that replaces the YouTube logo in the top-left corner with the YouTube Premium logo. Works in both light and dark themes.
 
-A lightweight browser extension that visually replaces the standard YouTube logo with the **YouTube Premium** logo purely for aesthetics, without requiring a subscription.
+- CSS only, **no JavaScript**, no permissions, no data collection
+- The logo is bundled inside the extension, so it makes no network requests
 
-![Preview on YouTube](./preview.png)
+> **Disclaimer:** this is a purely visual, local change and does not unlock any YouTube Premium feature. It is an unofficial project and is not affiliated with Google or YouTube. "YouTube" and the YouTube Premium logo are trademarks of their respective owners.
 
-## What It Does
+## Installation (Chrome, Edge, Brave)
 
-* Replaces the top-left YouTube logo with the **YouTube Premium** logo.
-* Runs purely on **CSS** (`style.css`), with zero impact on page loading performance.
-* Adapts to both **Dark** and **Light** themes on YouTube.
-* Requires no extra permissions and only runs on `youtube.com`.
+1. Download this repository (**Code → Download ZIP**) and extract it, or use `git clone`.
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select the project folder.
+4. Reload YouTube.
 
-## Installation
+## Adjusting the size
 
-First, download this repository by clicking **Code** > **Download ZIP** and extract the folder on your computer. Then follow the steps for your browser:
+At the top of `style.css`, change `width` and `height` (keep the aspect ratio at roughly 4.9:1):
 
-### Google Chrome
-1. Open `chrome://extensions/` in the address bar.
-2. Turn on **Developer mode** in the top-right corner.
-3. Click **Load unpacked** in the top-left corner.
-4. Select the extracted folder containing `manifest.json` and `style.css`.
+```css
+width: 78px !important;
+height: 16px !important;
+```
 
-### Microsoft Edge
-1. Open `edge://extensions/` in the address bar.
-2. Turn on **Developer mode** on the left sidebar (or bottom-left).
-3. Click **Load unpacked** near the top.
-4. Select the extracted folder containing `manifest.json` and `style.css`.
+## Known issues
 
-### Brave
-1. Open `brave://extensions/` in the address bar.
-2. Toggle **Developer mode** on in the top-right corner.
-3. Click **Load unpacked** in the top-left corner.
-4. Select the extracted folder containing `manifest.json` and `style.css`.
-
-### Opera / Opera GX
-1. Open `opera://extensions/` in the address bar.
-2. Toggle **Developer mode** on in the top-right corner.
-3. Click **Load unpacked** in the top-left corner.
-4. Select the extracted folder containing `manifest.json` and `style.css`.
-
-### Vivaldi
-1. Open `vivaldi://extensions/` in the address bar.
-2. Enable **Developer mode** in the top-right corner.
-3. Click **Load unpacked** in the top-left corner.
-4. Select the extracted folder containing `manifest.json` and `style.css`.
-
-Once loaded, open or refresh **YouTube** to see the new logo.
-
-## Disclaimer
-
-This extension makes **only a visual/cosmetic change** to the YouTube interface using CSS. It **does not** unlock paid YouTube Premium features such as ad removal, background play, or offline downloads.
+- Relies on the `ytd-topbar-logo-renderer #logo-icon` selector. If YouTube changes its layout, the original logo may come back: open an issue or update the selector.
+- Only works on `www.youtube.com`.
 
 ## License
 
-This project is licensed under the [LICENSE](./LICENSE) file.
+MIT. The code is free to use; the trademarks and the logo belong to their respective owners.

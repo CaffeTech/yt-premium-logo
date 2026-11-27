@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Premium Logo",
+  "version": "1.0",
+  "description": "Replaces the YouTube logo with the YouTube Premium logo (visual only, unofficial, not affiliated with Google). CSS only.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["style.css"],
+      "run_at": "document_start"
+    }
+  ]
+}
